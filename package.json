@@ -1,0 +1,25 @@
+{
+  "name": "weather-spotify-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev -w @ws/api\" \"npm run dev -w @ws/web\"",
+    "dev:api": "npm run dev -w @ws/api",
+    "dev:web": "npm run dev -w @ws/web",
+    "build": "npm run build -w @ws/shared && npm run build -w @ws/mcp-weather && npm run build -w @ws/mcp-spotify && npm run build -w @ws/api && npm run build -w @ws/web",
+    "typecheck": "npm run typecheck -w @ws/shared && npm run typecheck -w @ws/mcp-weather && npm run typecheck -w @ws/mcp-spotify && npm run typecheck -w @ws/api && npm run typecheck -w @ws/web",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
