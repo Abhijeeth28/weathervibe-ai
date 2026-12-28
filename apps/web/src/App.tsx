@@ -302,7 +302,7 @@ export default function App() {
               </div>
             ) : (
               <a
-                href="http://127.0.0.1:3001/api/auth/spotify/login"
+                href="/api/auth/spotify/login"
                 className="inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-4 py-2 text-xs font-bold text-slate-950 shadow-lg hover:brightness-110 transition"
               >
                 <Sparkles className="h-3.5 w-3.5" />

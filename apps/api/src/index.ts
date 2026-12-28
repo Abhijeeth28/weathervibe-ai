@@ -1,13 +1,16 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
+import fastifyStatic from "@fastify/static";
 import {
   ChangeSongRequestSchema,
   StartSessionRequestSchema,
   type SessionStateResponse,
 } from "@ws/shared";
-import { config } from "./config.js";
+import { config, REPO_ROOT } from "./config.js";
 import {
   sessionEvents,
   toSessionResponse,
@@ -306,6 +309,22 @@ app.post("/api/sessions/:id/change-song", async (request, reply) => {
     return reply.status(400).send({ error: message });
   }
 });
+
+// Serve compiled React UI in production (single unified Railway service)
+const webDistDir = path.join(REPO_ROOT, "apps", "web", "dist");
+if (fs.existsSync(webDistDir)) {
+  await app.register(fastifyStatic, {
+    root: webDistDir,
+    prefix: "/",
+  });
+
+  app.setNotFoundHandler((request, reply) => {
+    if (request.url.startsWith("/api/")) {
+      return reply.status(404).send({ error: "API route not found" });
+    }
+    return reply.sendFile("index.html");
+  });
+}
 
 // Graceful shutdown
 const shutdown = async () => {

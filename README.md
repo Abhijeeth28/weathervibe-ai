@@ -34,3 +34,21 @@ npm run dev
 - **Sample UI**: `http://127.0.0.1:5173`
 - **Fastify + LangGraph API**: `http://127.0.0.1:3001`
 - **Tests**: `npm test`
+
+## Deploy to Railway
+
+This repository is pre-configured as a **single unified Railway service** (`Dockerfile` + `railway.json`): Fastify serves both `/api/*` (LangGraph + Weather & Spotify MCP servers) and the compiled React UI (`apps/web/dist`) from one HTTPS URL.
+
+1. Go to [Railway](https://railway.com/) → **New Project** → **Deploy from GitHub Repo** → select `Abhijeeth28/weathervibe-ai`.
+2. In your service **Variables**, set:
+   - `OPENAI_API_KEY` — your OpenAI API key
+   - `SPOTIFY_CLIENT_ID` — your Spotify Developer App Client ID
+   - `SPOTIFY_CLIENT_SECRET` — your Spotify Developer App Client Secret
+   - *(Optional)* `LLM_MODEL` (default `gpt-4o-mini`), `LASTFM_API_KEY`, `MAX_SONGS_PER_SESSION` (default `3`)
+   - *Note*: `PORT`, `HOST=0.0.0.0`, `WEB_ORIGIN`, and `SPOTIFY_REDIRECT_URI` are auto-configured from Railway's `RAILWAY_PUBLIC_DOMAIN`!
+3. Under **Settings → Networking**, click **Generate Domain** (e.g., `https://weathervibe-ai-production.up.railway.app`).
+4. Add your Railway callback URL as a Redirect URI in your [Spotify Developer Dashboard](https://developer.spotify.com/dashboard):
+   ```text
+   https://<your-railway-domain>/api/auth/spotify/callback
+   ```
+
