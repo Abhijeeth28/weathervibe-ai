@@ -50,6 +50,8 @@ export function createChatModel(): ChatOpenAI | null {
         apiKey: config.openaiApiKey,
         model: config.llmModel,
         temperature: 0.4,
+        maxRetries: 1,
+        timeout: 12_000,
       });
   }
 }
